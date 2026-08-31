@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>SMP Showdown: Socials Overlay</title>
+<title>SMP Showdown — Socials Overlay</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap');
 
@@ -46,7 +46,6 @@
     50% { transform: translateY(-6px); }
   }
 
-  /* subtle honeycomb texture */
   .card::before {
     content: "";
     position: absolute;
@@ -68,18 +67,15 @@
     align-items: center;
     justify-content: center;
     background: #FFFDF6;
-    /* hexagon / honeycomb cell shape */
     clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
     border: 2px solid var(--accent, #F6B8CE);
   }
-
 
   .icon-chip img {
     width: 56px;
     height: 56px;
     object-fit: contain;
   }
-
 
   .icon-fallback {
     display: none;
@@ -152,7 +148,6 @@
 </div>
 
 <script>
-
   const socials = [
     {
       name: 'Twitch',
@@ -160,7 +155,7 @@
       handle: 'twitch.tv/smpshowdown',
       accent: '#C9A8F5',
       accentDark: '#8B5FD1',
-      logo: 'logos/twitch.png'
+      logo: 'https://raw.githubusercontent.com/zskv-coding/socialflyin-showdown/main/twitch_logo.png'
     },
     {
       name: 'Discord',
@@ -168,7 +163,7 @@
       handle: 'discord.gg/M2AwXaMTG5',
       accent: '#AFC1F5',
       accentDark: '#5B71C9',
-      logo: 'logos/discord.png'
+      logo: 'https://raw.githubusercontent.com/zskv-coding/socialflyin-showdown/main/discord_logo.png'
     },
     {
       name: 'X (Twitter)',
@@ -176,7 +171,7 @@
       handle: 'x.com/ShowdownOffical',
       accent: '#D9D2E9',
       accentDark: '#7C6FA0',
-      logo: 'logos/x.png'
+      logo: 'https://raw.githubusercontent.com/zskv-coding/socialflyin-showdown/main/x_logo.png'
     },
     {
       name: 'Bluesky',
@@ -184,7 +179,7 @@
       handle: 'bsky.app/profile/smpshowdown.com',
       accent: '#AEDCFB',
       accentDark: '#3E9EE0',
-      logo: 'logos/bluesky.png'
+      logo: 'https://raw.githubusercontent.com/zskv-coding/socialflyin-showdown/main/bsky_logo.png'
     },
     {
       name: 'YouTube',
@@ -192,12 +187,12 @@
       handle: 'youtube.com/@smpshowdown',
       accent: '#F6AFAF',
       accentDark: '#D14F4F',
-      logo: 'logos/youtube.png'
+      logo: 'https://raw.githubusercontent.com/zskv-coding/socialflyin-showdown/main/yt_logo.png'
     }
   ];
 
-  const HOLD_MS = 15000;
-  const GAP_MS = 700;     
+  const HOLD_MS = 15000;   // how long each social stays on screen
+  const GAP_MS = 700;      // pause between one leaving and the next arriving
 
   const card = document.getElementById('card');
   const logoImg = document.getElementById('logoImg');
@@ -206,7 +201,6 @@
   const handleText = document.getElementById('handleText');
   const garland = document.getElementById('garland');
 
-  // ---- build the flower garland once ----
   const petalColors = ['#F6B8CE', '#F7CBA4', '#F4C542', '#9CBB7C', '#C9B6E4'];
 
   function flowerSVG(color) {
